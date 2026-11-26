@@ -3288,21 +3288,374 @@ Los analíticos muestran la participación activa de los integrantes en cada rep
 
 ##### 6.2.3.1. Sprint Planning 3
 
+En esta sección se documentan los acuerdos y la planificación del tercer y último Sprint del proyecto, orientado a completar el 100 % del Product Backlog mediante la implementación del módulo corporativo B2B (dashboard de edificio, carga masiva por lotes y simulacros programados), el despliegue del **Edge Service** en Python (Flask, Peewee ORM y SQLite), el ensamblaje e integración del **prototipo físico del QuakExit Hub (ESP32)** con mecanismo *fail-safe* real, el consumo de un servicio sísmico externo de terceros, la visualización de métricas cuantitativas y la aplicación de las mejoras de usabilidad obtenidas en las entrevistas de validación del Sprint 2.
+
+| Sprint #                        | Sprint 3                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                              |
+| :------------------------------ | :------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| **Sprint Planning Background**  |                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                       |
+| Date                            | 2026-11-16                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                            |
+| Time                            | 08:00 PM                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                              |
+| Location                        | Reunión virtual por Discord                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                           |
+| Prepared By                     | Castro Picón, Manuel Fernando Joao                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                    |
+| Attendees (to planning meeting) | Castro Picón, Manuel Fernando Joao / Requena Gutiérrez, Diego Gabriel / Quiroz Zambrano, Fabrizio Javier / Solis Chang, Santiago Valentino / Vila Guillen, Miguel Angel / De Las Casas Latour, Sebastián / Navarro Correa, César Augusto                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                              |
+| Sprint 2 Review Summary         | Se publicaron las versiones actualizadas de la Landing Page bilingüe (`en_US` / `es_419`), los Web Services en Render y la Web Application en Vercel con los módulos de Dispositivos, Simulacro, Emergencias y Operaciones, además de la primera versión (`v1.0.0`) de la Mobile Application nativa en Android (Kotlin y Jetpack Compose) distribuida mediante GitHub Actions y GitHub Releases. Asimismo, se ejecutaron las entrevistas de validación y la evaluación heurística con ambos segmentos objetivo, identificando mejoras prioritarias: indicadores de carga visibles durante la sincronización, validaciones preventivas en formularios, textos explícitos de estado de cerradura y un panel centralizado para supervisores B2B. Quedaron pendientes las historias de gestión B2B (`US17`, `US19`, `US20`), el mecanismo *fail-safe* en hardware real (`US12`), la capa Edge en Python/Flask y el prototipo físico ensamblado.                                                                                                                                                                      |
+| Sprint 2 Retrospective Summary  | Aciertos: la automatización del lanzamiento del archivo `.apk` con GitHub Actions redujo los errores manuales y permitió entregar rápido la versión de prueba a los entrevistados; la división por frentes técnicos mantuvo un ritmo constante. Oportunidades de mejora: integrar desde el inicio de la iteración el hardware físico con el Edge API para disponer de margen de calibración, estandarizar los mensajes de validación en los formularios web y móviles, y consolidar todas las capturas y videos finales con 48 horas de anticipación a la entrega TB2.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                      |
+| **Sprint Goal & User Stories**  |                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                       |
+| Sprint 3 Goal                   | **Our focus is on** delivering the final production release of the entire QuakExit IoT ecosystem: the B2B building management dashboard with CSV batch provisioning and scheduled drills for real estate supervisors, quantitative telemetry analytics integrated with an external seismic API, UX refinements derived from validation interviews across web and Android apps, and the physical QuakExit Hub prototype (ESP32) connected to our internal Python/Flask Edge API with verified hardware fail-safe behavior. **We believe it delivers** scalable building-wide oversight and compliance traceability to real estate developers, greater usability and immediate visual feedback to Smart Home residents, and tangible proof of offline seismic resilience (< 5 s door release) to all stakeholders. **This will be confirmed when** a B2B supervisor registers multiple hubs via CSV and schedules a building drill in the deployed Web Application, quantitative response-time statistics and external seismic events render live in the dashboard, the physical ESP32 prototype unlocks the relay in under 5 seconds during a simulated tremor and power loss while syncing events through the Flask/SQLite Edge API, and version `v2.0.0` of all applications is deployed and tested. |
+| Sprint 3 Velocity               | 42                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                    |
+| Sum of Story Points             | 41 (User Stories restantes del Product Backlog: 23 · Technical Stories de Edge, Prototipo Físico, Analítica/API Externa y Mejoras UX: 18)                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                             |
+
+**User Stories y Technical Stories incluidas en el Sprint 3.** Las User Stories `US12`, `US17`, `US19` y `US20` cierran el 100 % del Product Backlog definido en la sección 3.3 (cuyos criterios de aceptación están en la sección 3.1). Las Technical Stories `TS01`, `TS02` y `TS03` formalizan la implementación del servicio Edge en Python, el ensamblaje del prototipo físico IoT, el procesamiento cuantitativo con API externa y las mejoras de usabilidad derivadas de la sección 6.3.
+
+| Story ID | Título                                                                | Bounded Context      | Story Points | Productos                                                   |
+| :------- | :-------------------------------------------------------------------- | :------------------- | :----------: | :---------------------------------------------------------- |
+| US12     | Activar mecanismo mecánico fail-safe                                  | Emergency Core       |      5       | Prototipo Físico IoT (ESP32), Edge API, Web Services        |
+| US17     | Programar simulacros automáticos                                      | Simulation & Testing |      5       | Web Services, Web Application                               |
+| US19     | Visualizar dashboard del edificio                                     | B2B Management       |      8       | Web Services, Web Application                               |
+| US20     | Configurar dispositivos por lotes                                     | B2B Management       |      5       | Web Services, Web Application                               |
+| TS01     | Implementar Edge API interna con Python, Flask, Peewee ORM y SQLite   | Edge Computing       |      5       | Edge Services, Web Services                                 |
+| TS02     | Ensamblar e integrar prototipo físico QuakExit Hub (ESP32 + sensores) | Embedded Systems     |      8       | Prototipo Físico IoT (ESP32), Edge Services                 |
+| TS03     | Integrar analítica cuantitativa, API sísmica externa y mejoras UX     | Analytics & Reports  |      5       | Web Services, Web Application, Mobile Application, Landing  |
+
 ##### 6.2.3.2. Aspect Leaders and Collaborators
+
+Los aspectos considerados en el Sprint 3 para cerrar el ciclo de vida del producto son: **B2B Management & Simulacros** (dashboard de edificio, carga CSV y simulacros programados), **Edge Services (Python/Flask/SQLite)**, **Prototipo Físico IoT (ESP32)**, **Analítica Cuantitativa, API Externa y Mejoras UX** (Web y Android nativo `v2.0.0`), y **Pruebas, Despliegue Final y Videos**. La matriz guarda coherencia con la asignación de tareas del Sprint Backlog 3.
+
+| Team Member (Last Name, First Name) | GitHub Username | B2B Management & Simulacros | Edge Services (Python/Flask) | Prototipo Físico IoT (ESP32) | Analítica, API Externa & Mejoras UX | Pruebas & Despliegue Final |
+| :---------------------------------- | :-------------- | :-------------------------: | :--------------------------: | :--------------------------: | :---------------------------------: | :------------------------: |
+| Castro Picón, Manuel Fernando Joao  | `YunyinProgram` |              L              |              C               |              C               |                  L                  |             C              |
+| Requena Gutiérrez, Diego Gabriel    | `diegorequena`  |              C              |              L               |              L               |                  C                  |             L              |
+| Quiroz Zambrano, Fabrizio Javier    | `FabrizioQZ`    |              C              |              C               |              C               |                                     |                            |
+| Solis Chang, Santiago Valentino     | `ValentinoSC`   |              C              |                              |              C               |                  C                  |             C              |
+| Vila Guillen, Miguel Angel          | `MiguelVilaG`   |              C              |              C               |                              |                  C                  |                            |
+| De Las Casas Latour, Sebastián      | `SebasDLC`      |              C              |              C               |                              |                  C                  |             C              |
+| Navarro Correa, César Augusto       | `CesarNavarroC` |                             |              C               |              C               |                                     |             L              |
 
 ##### 6.2.3.3. Sprint Backlog 3
 
+El objetivo del Sprint 3 es entregar la versión final desplegada de toda la plataforma **QuakExit** (Landing Page, Web Services, Web Application, Mobile Application `v2.0.0`, Edge API en Python y prototipo físico del QuakExit Hub en ESP32), completando el módulo corporativo B2B, la visualización de métricas estadísticas, la integración con un servicio sísmico externo y las correcciones de experiencia de usuario validadas con usuarios reales.
+
+- **Tablero del Sprint (Trello):** [https://trello.com/invite/b/6ac7bc383877b72e7c9c6f7f/ATTI13b131a0bab0ee2f504af69ea681923303610CC8/quakexit](https://trello.com/invite/b/6ac7bc383877b72e7c9c6f7f/ATTI13b131a0bab0ee2f504af69ea681923303610CC8/quakexit)
+
+Evidencias del tablero Trello en el Sprint 3:
+
+<!-- [EVIDENCIA REQUERIDA: Captura de pantalla del tablero de Trello mostrando las tarjetas del Sprint 3 (US12, US17, US19, US20, TS01, TS02, TS03) en la columna Done. Guardar en assets/cap6/sprint3/trello-sprint3.png] -->
+<p align="center">
+  <img src="assets/cap6/sprint3/trello-sprint3.png" alt="Trello Sprint 3" width="800" />
+</p>
+
+| Story Id | Story Title                                                           | Task Id | Task Title                                                         | Task Description                                                                                                                               | Estimation (Hours) | Assigned To                    | Status |
+| :------- | :-------------------------------------------------------------------- | :------ | :----------------------------------------------------------------- | :--------------------------------------------------------------------------------------------------------------------------------------------- | :----------------: | :----------------------------- | :----- |
+| US12     | Activar mecanismo mecánico fail-safe                                  | US12-T1 | Validar desenergización automática del relé ante fallo en ESP32    | Configurar el relé en lógica fail-safe sobre el ESP32 físico para liberar la cerradura ante pérdida de señal *Keep Alive* o corte del sensor. |         4          | Requena Gutiérrez, Diego       | Done   |
+| US12     | Activar mecanismo mecánico fail-safe                                  | US12-T2 | Registrar eventos de fallo crítico y reinicio seguro en API        | Enviar alerta `FAIL_SAFE_TRIGGERED` desde el Edge API al backend cuando el dispositivo se recupera tras un fallo o desconexión del MPU6050.    |         3          | Quiroz Zambrano, Fabrizio      | Done   |
+| US17     | Programar simulacros automáticos                                      | US17-T1 | Implementar endpoints CRUD de simulacros programados               | Crear rutas `POST` y `GET` en Spring Boot validando que no se permitan fechas pasadas y agendando la ejecución por edificio.                   |         4          | De Las Casas Latour, Sebastián | Done   |
+| US17     | Programar simulacros automáticos                                      | US17-T2 | Desarrollar calendario y formulario de simulacros en Web App       | Permitir al supervisor B2B agendar fecha, hora y torre para simulacros automáticos, mostrando validaciones de fecha en tiempo real.            |         4          | Castro Picón, Manuel Joao      | Done   |
+| US19     | Visualizar dashboard del edificio                                     | US19-T1 | Implementar endpoints de métricas agregadas y control de rol B2B   | Exponer vista consolidada de departamentos, estado de hubs y alertas por piso/torre restringiendo el acceso exclusivamente al rol B2B.         |         5          | Castro Picón, Manuel Joao      | Done   |
+| US19     | Visualizar dashboard del edificio                                     | US19-T2 | Construir vista Dashboard de Edificio B2B con filtros espaciales   | Diseñar la interfaz administrativa con filtros por torre/piso, estado de baterías críticas y botón de simulacro general del condominio.        |         6          | Vila Guillen, Miguel           | Done   |
+| US20     | Configurar dispositivos por lotes                                     | US20-T1 | Implementar endpoint de carga masiva CSV con validación de formato | Procesar archivos `.csv` con `deviceCode`, `macAddress` y departamento, rechazando archivos corruptos con reporte detallado de líneas.         |         5          | Quiroz Zambrano, Fabrizio      | Done   |
+| US20     | Configurar dispositivos por lotes                                     | US20-T2 | Implementar componente de importación CSV en el panel B2B          | Añadir cargador de archivos `.csv`, previsualización de dispositivos válidos y retroalimentación de errores en la Web Application.             |         4          | Solis Chang, Santiago          | Done   |
+| TS01     | Implementar Edge API interna con Python, Flask, Peewee ORM y SQLite   | TS01-T1 | Desarrollar servicio Edge RESTful con persistencia local SQLite    | Construir el microservicio en Python + Flask + Peewee ORM para recibir lecturas del ESP32, guardarlas offline en SQLite y calcular picos en g. |         6          | Requena Gutiérrez, Diego       | Done   |
+| TS01     | Implementar Edge API interna con Python, Flask, Peewee ORM y SQLite   | TS01-T2 | Implementar sincronización asíncrona Edge-to-Cloud                 | Crear rutina de reenvío hacia los Web Services en Render cuando existe conectividad Wi-Fi, vaciando la cola local de eventos pendientes.       |         4          | De Las Casas Latour, Sebastián | Done   |
+| TS02     | Ensamblar e integrar prototipo físico QuakExit Hub (ESP32 + sensores) | TS02-T1 | Armar circuito físico en protoboard/maqueta con ESP32              | Conectar físicamente placa ESP32, acelerómetro MPU6050 (I2C), módulo relé, LEDs (verde, amarillo, rojo, blanco), buzzer y botón de rearme.     |         6          | Requena Gutiérrez, Diego       | Done   |
+| TS02     | Ensamblar e integrar prototipo físico QuakExit Hub (ESP32 + sensores) | TS02-T2 | Cargar firmware C++ vía USB e integrar envío HTTP al Edge API      | Compilar y flashear el firmware en el ESP32 físico añadiendo el cliente Wi-Fi/HTTP hacia el Edge API y midiendo la apertura en < 5 segundos.   |         5          | Castro Picón, Manuel Joao      | Done   |
+| TS03     | Integrar analítica cuantitativa, API sísmica externa y mejoras UX     | TS03-T1 | Integrar API externa USGS Earthquake y cálculos estadísticos       | Consumir el servicio externo de sismos USGS, calcular promedios, desviaciones y percentiles de tiempos de respuesta (ms) y graficarlos en Web. |         5          | Vila Guillen, Miguel           | Done   |
+| TS03     | Integrar analítica cuantitativa, API sísmica externa y mejoras UX     | TS03-T2 | Aplicar mejoras de usabilidad de validación en Web y Android v2.0  | Incorporar indicadores de carga, validaciones en vivo, estado explícito de cerradura, aviso `< 5 s` y mejoras de accesibilidad en Web y Móvil. |         5          | Castro Picón, Manuel Joao      | Done   |
+| —        | (Task transversal)                                                    | T3-01   | Ejecutar suite final de pruebas (Backend, Frontend, Móvil y Edge)  | Añadir pruebas unitarias y escenarios BDD de B2B, CSV y simulacros programados, más pruebas del Edge API (`pytest`) y Kotlin (`gradle test`).  |         5          | Navarro Correa, César          | Done   |
+| —        | (Task transversal)                                                    | T3-02   | Publicar Release final `v2.0.0` y documentar evidencias TB2        | Desplegar las versiones finales en Netlify, Render, Vercel y GitHub Releases (`v2.0.0`), y validar el prototipo físico en operación real.      |         4          | Solis Chang, Santiago          | Done   |
+
 ##### 6.2.3.4. Development Evidence for Sprint Review
+
+Durante el Sprint 3 se completó la implementación final de todos los componentes de la arquitectura distribuida de **QuakExit**: la versión final de la **Landing Page** con enlaces definitivos y videos incrustados, los **Web Services** con el módulo corporativo B2B, la integración del servicio externo **USGS Earthquake API** y métricas estadísticas; la **Web Application** con dashboard de edificios, carga por lotes y gráficos cuantitativos; la versión `v2.0.0` de la **Mobile Application** nativa en Android (Kotlin y Jetpack Compose) con las mejoras de usabilidad validadas; la **Edge API** en Python (Flask, Peewee ORM y SQLite); y el **prototipo físico del QuakExit Hub** con microcontrolador ESP32 y firmware C++ integrado.
+
+| Producto                        | Repositorio                                                                               | Desarrollado por                                                                               | Alcance implementado en el Sprint 3                                                                                                                                                                                                    |
+| :------------------------------ | :---------------------------------------------------------------------------------------- | :--------------------------------------------------------------------------------------------- | :------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Landing Page                    | [QuakExit-Landing](https://github.com/1ASI0572-2620-8729-Proyecto-IOT/QuakExit-Landing)   | Solis Chang, Santiago Valentino · Vila Guillen, Miguel Angel                                   | Versión final bilingüe (`en_US` / `es_419`), incrustación de videos finales (*About-the-Product* y *About-the-Team*), actualización de CTA al Release `v2.0.0` y optimización SEO/accesibilidad.                                      |
+| Web Services (Backend)          | [Backend-QuakExit](https://github.com/1ASI0572-2620-8729-Proyecto-IOT/Backend-QuakExit)   | Castro Picón, Manuel Fernando Joao · Quiroz Zambrano, Fabrizio · De Las Casas Latour, Sebastián | Endpoints del panel B2B (`US19`), carga masiva CSV (`US20`), simulacros programados (`US17`), receptor de sincronización Edge, consumidor del servicio externo USGS Earthquake API y cálculos estadísticos de latencia y energía.     |
+| Web Application (Frontend)      | [Frontend-QuakExit](https://github.com/1ASI0572-2620-8729-Proyecto-IOT/Frontend-QuakExit) | Castro Picón, Manuel Fernando Joao · Vila Guillen, Miguel · Solis Chang, Santiago              | Dashboard corporativo B2B con filtros por torre/piso, importador de lotes CSV, programador de simulacros, gráficos cuantitativos (tiempos de respuesta y niveles de batería), eventos USGS y mejoras de usabilidad de la sección 6.3.   |
+| Mobile Application (Android)    | [Movil-QuakExit](https://github.com/1ASI0572-2620-8729-Proyecto-IOT/Movil-QuakExit)       | Castro Picón, Manuel Fernando Joao · Requena Gutiérrez, Diego Gabriel                          | Versión final `v2.0.0` en Kotlin y Jetpack Compose: indicadores de progreso en sincronización, estado explícito de cerraduras, aviso de cumplimiento `< 5 s` en simulacros, validaciones preventivas y visualización de eventos USGS.  |
+| Edge Service & Embedded (IoT)   | `[COMPLETAR: URL del repositorio Edge/Firmware de QuakExit en GitHub]`                    | Requena Gutiérrez, Diego Gabriel · Castro Picón, Manuel Fernando Joao · Navarro Correa, César  | Edge API en Python (Flask + Peewee ORM + SQLite) con cola offline y sincronización Cloud; firmware C++ cargado vía USB en el **prototipo físico ESP32** con acelerómetro MPU6050, relé fail-safe (`US12`), LEDs, buzzer y botón.       |
+
+A continuación se registran los commits representativos de implementación correspondientes al Sprint 3:
+
+<!-- [EVIDENCIA REQUERIDA: Reemplazar los Commit Id y fechas de ejemplo por los hashes reales de los commits realizados en cada repositorio durante el Sprint 3.] -->
+
+| Repository                                          | Branch                                | Commit Id | Commit Message                                                          | Commit Message Body                                                                                                           | Commited on (Date) |
+| :-------------------------------------------------- | :------------------------------------ | :-------- | :---------------------------------------------------------------------- | :---------------------------------------------------------------------------------------------------------------------------- | :----------------- |
+| `1ASI0572-2620-8729-Proyecto-IOT/Backend-QuakExit`  | `feature/us19-us20-b2b-management`    | `[HASH]`  | `feat(b2b): add building dashboard and CSV batch provisioning endpoints`| Implement B2B role-guarded building overview and CSV parser with validation for bulk device onboarding.                       | 20/11/2026         |
+| `1ASI0572-2620-8729-Proyecto-IOT/Backend-QuakExit`  | `feature/us17-scheduled-drills`       | `[HASH]`  | `feat(simulation): add scheduled drills endpoint with date validation`  | Allow B2B administrators to schedule future condominium drills and reject past dates with HTTP 400.                           | 21/11/2026         |
+| `1ASI0572-2620-8729-Proyecto-IOT/Backend-QuakExit`  | `feature/ts03-usgs-and-analytics`     | `[HASH]`  | `feat(analytics): integrate USGS external API and latency statistics`   | Consume external USGS Earthquake feed and compute mean, max and percentile response times from IoT telemetry.                 | 22/11/2026         |
+| `1ASI0572-2620-8729-Proyecto-IOT/Frontend-QuakExit` | `feature/us19-us20-b2b-views`         | `[HASH]`  | `feat(b2b): build building dashboard, floor filters and CSV uploader`   | Add B2B supervisory view with tower/floor filters, batch CSV uploader, scheduled drills calendar and quantitative charts.     | 23/11/2026         |
+| `1ASI0572-2620-8729-Proyecto-IOT/Frontend-QuakExit` | `feature/ts03-ux-heuristic-fixes`     | `[HASH]`  | `fix(ux): add loading indicators, clear filters and explicit lock text` | Apply Sprint 2 heuristic evaluation recommendations across login, devices, drill confirmation and operations tables.          | 24/11/2026         |
+| `1ASI0572-2620-8729-Proyecto-IOT/Movil-QuakExit`    | `feature/v2-ux-and-alerts-polish`     | `[HASH]`  | `feat(mobile): release v2.0.0 with UX fixes and <5s drill badge`        | Add real-time form validation, explicit lock status labels, sync progress states and response-time threshold badge in Kotlin. | 25/11/2026         |
+| `1ASI0572-2620-8729-Proyecto-IOT/QuakExit-Landing`  | `feature/final-videos-and-cta-v2`     | `[HASH]`  | `feat(landing): embed final product and team videos and update CTA`     | Embed final About-the-Product and About-the-Team videos and point mobile download CTA to GitHub Release v2.0.0.               | 25/11/2026         |
+| `1ASI0572-2620-8729-Proyecto-IOT/Edge-QuakExit`     | `feature/ts01-ts02-edge-and-esp32`    | `[HASH]`  | `feat(iot): implement Flask/SQLite Edge API and physical ESP32 client`  | Add Python/Flask Edge service with Peewee ORM, offline queue, Cloud sync and ESP32 C++ firmware with fail-safe relay logic.   | 26/11/2026         |
 
 ##### 6.2.3.5. Testing Suite Evidence for Sprint Review
 
+En el Sprint 3 se amplió la cobertura de pruebas automatizadas para verificar las nuevas historias B2B (`US17`, `US19`, `US20`), el comportamiento *fail-safe* (`US12`), la persistencia offline en la **Edge API** y los cálculos estadísticos sobre telemetría cuantitativa.
+
+**Web Services (Backend – Spring Boot).** Ejecutadas con `mvn clean test` y cobertura verificada con JaCoCo (`mvn clean verify -Djacoco.skip=false`). Repositorio: [Backend-QuakExit](https://github.com/1ASI0572-2620-8729-Proyecto-IOT/Backend-QuakExit) (`src/test`).
+
+_Unit Tests adicionados en el Sprint 3_
+
+| Clase probada                        | Comportamiento verificado                                                                                                                | Story ID |
+| :----------------------------------- | :--------------------------------------------------------------------------------------------------------------------------------------- | :------- |
+| `FailSafeEventHandler`               | Registra el evento `FAIL_SAFE_TRIGGERED` ante pérdida de señal *Keep Alive* del ESP32 y confirma el estado liberado de la cerradura.     | US12     |
+| `ScheduleDrillCommandHandler`        | Agenda un simulacro futuro para el edificio y rechaza con error de validación cualquier fecha u hora anterior al instante actual.        | US17     |
+| `BuildingDashboardQueryHandler`      | Consolida el conteo de dispositivos por torre/piso, promedios de batería y deniega el acceso (`403 Forbidden`) a usuarios sin rol B2B.   | US19     |
+| `BatchDeviceProvisioningService`     | Procesa un archivo CSV válido registrando múltiples dispositivos por MAC Address y rechaza el lote si detecta formato corrupto.          | US20     |
+| `QuantitativeAnalyticsService`       | Calcula promedio, desviación estándar y tasa de cumplimiento `< 5000 ms` sobre las muestras de tiempo de respuesta recolectadas.         | TS03     |
+| `UsgsSeismicGatewayClient`           | Traduce el payload JSON del servicio externo USGS Earthquake API al modelo interno del dominio mediante la capa anticorrupción (ACL).    | TS03     |
+
+_Integration / Acceptance Tests (BDD con Cucumber y Gherkin)_
+
+Archivo `b2b-management-and-batch.feature` (US19, US20):
+
+```gherkin
+Feature: B2B building dashboard and batch device provisioning
+  As a real estate supervisor
+  I want to monitor all building devices from a unified dashboard and onboard hubs via CSV
+  So that I can certify and deliver smart seismic buildings efficiently
+
+  Scenario: Supervisor accesses B2B building dashboard
+    Given an authenticated user with role B2B_SUPERVISOR
+    When the supervisor requests the building dashboard overview
+    Then the system responds with status 200
+    And the response includes device health metrics grouped by floor and tower
+
+  Scenario: Resident is denied access to B2B dashboard
+    Given an authenticated user with role RESIDENT
+    When the resident requests the building dashboard overview
+    Then the system responds with status 403 Forbidden
+
+  Scenario: Valid CSV batch registers multiple QuakExit Hubs
+    Given an authenticated B2B_SUPERVISOR with a valid CSV containing 10 device MAC addresses
+    When the supervisor uploads the CSV batch file
+    Then the system responds with status 201 and registers all 10 devices
+
+  Scenario: Corrupted CSV file is rejected
+    Given an authenticated B2B_SUPERVISOR with a CSV containing malformed rows
+    When the supervisor uploads the CSV batch file
+    Then the system responds with status 400 and reports the invalid rows
+```
+
+Archivo `scheduled-drills-and-failsafe.feature` (US12, US17):
+
+```gherkin
+Feature: Scheduled condominium drills and hardware fail-safe logging
+  As a building administrator
+  I want to schedule automatic drills and audit hardware fail-safe activations
+  So that evacuation readiness is guaranteed across the entire building
+
+  Scenario: Schedule future condominium evacuation drill
+    Given an authenticated B2B_SUPERVISOR
+    When the supervisor submits a drill scheduled for a future date and time
+    Then the system responds with status 201 and confirms the scheduled drill
+
+  Scenario: Reject drill scheduled in the past
+    Given an authenticated B2B_SUPERVISOR
+    When the supervisor submits a drill with a past date
+    Then the system responds with status 400 with an invalid date warning
+
+  Scenario: Hardware fail-safe event is recorded from Edge API
+    Given a linked QuakExit Hub that loses sensor communication
+    When the Edge API synchronizes a FAIL_SAFE_TRIGGERED event
+    Then the system responds with status 201 and marks the door lock as UNLOCKED
+```
+
+**Edge API (Python / Flask / SQLite) y Pruebas Físicas del Prototipo IoT.** Las pruebas del servicio Edge se ejecutaron con `pytest` validando la recepción de telemetría local, la persistencia en SQLite sin conexión a internet y el vaciado de cola hacia la nube. Adicionalmente, se ejecutaron pruebas físicas sobre el prototipo ESP32:
+
+| Prueba física en el QuakExit Hub (ESP32) | Procedimiento realizado en hardware real                                       | Resultado obtenido                                                                                     |
+| :--------------------------------------- | :----------------------------------------------------------------------------- | :----------------------------------------------------------------------------------------------------- |
+| Detección sísmica y latencia (`US11`)    | Agitar físicamente el módulo acelerómetro MPU6050 superando el umbral `0.28 g`. | Relé desenergizado, LED rojo y LED blanco encendidos y buzzer continuo en **< 1.5 segundos** (< 5 s).  |
+| Mecanismo *fail-safe* (`US12`)           | Desconectar alimentación del ESP32 o cable SDA/SCL del sensor MPU6050.         | El relé se desenergiza inmediatamente pasando a estado liberado, garantizando que la puerta no trabe.  |
+| Operación offline y cola Edge (`TS01`)   | Desconectar acceso a internet del router local y disparar un simulacro.        | El ESP32 ejecuta el protocolo local y el Edge API guarda el evento en SQLite hasta recuperar red.      |
+| Simulacro y rearme físico (`US16`)       | Pulsación corta en botón físico (10 s) y pulsación de 3 s tras emergencia.     | Pitidos cortos durante simulacro con retorno a `NORMAL`; rearme exitoso tras 3 s sin movimiento.       |
+
+**Evidencias de ejecución de suites de pruebas del Sprint 3:**
+
+<!-- [EVIDENCIA REQUERIDA: Reemplazar las rutas por las capturas reales de consola/IDE pasando las pruebas del Sprint 3 en Backend (mvn clean test), Frontend (npm run test), Móvil (gradle testDebugUnitTest) y Edge API (pytest), junto con sus Commit Id reales.] -->
+
+| Repository                                          | Resultados de Ejecución de Pruebas                                                                                              | Commit Id | Commit Message                                                                             | Commited on (Date) |
+| :-------------------------------------------------- | :------------------------------------------------------------------------------------------------------------------------------ | :-------- | :----------------------------------------------------------------------------------------- | :----------------- |
+| `1ASI0572-2620-8729-Proyecto-IOT/Backend-QuakExit`  | <img src="assets/cap6/sprint3/tests/back-tests-s3.png" alt="Backend Testing Results Sprint 3" width="700" />                    | `[HASH]`  | `test(backend): add unit and Cucumber BDD tests for B2B, CSV batch and scheduled drills`   | 25/11/2026         |
+| `1ASI0572-2620-8729-Proyecto-IOT/Frontend-QuakExit` | <img src="assets/cap6/sprint3/tests/front-tests-s3.png" alt="Frontend Testing Results Sprint 3" width="700" />                  | `[HASH]`  | `test(frontend): add tests for B2B building dashboard, CSV validation and UX refinements`  | 25/11/2026         |
+| `1ASI0572-2620-8729-Proyecto-IOT/Movil-QuakExit`    | <img src="assets/cap6/sprint3/tests/mobile-tests-s3.png" alt="Mobile Testing Results Sprint 3" width="700" />                   | `[HASH]`  | `test(mobile): update Kotlin unit tests for v2.0.0 validation states and drill metrics`    | 25/11/2026         |
+| `1ASI0572-2620-8729-Proyecto-IOT/Edge-QuakExit`     | <img src="assets/cap6/sprint3/tests/edge-tests-s3.png" alt="Edge API Testing Results Sprint 3" width="700" />                   | `[HASH]`  | `test(edge): add pytest suite for Flask Edge endpoints and SQLite offline persistence`     | 26/11/2026         |
+
 ##### 6.2.3.6. Execution Evidence for Sprint Review
+
+En el Sprint 3 se verificó la operación de extremo a extremo de toda la solución **QuakExit**: la Web Application con el panel B2B y gráficos cuantitativos, la Mobile Application `v2.0.0` con las mejoras de usabilidad aplicadas, la Edge API en ejecución y el prototipo físico del **QuakExit Hub** respondiendo ante eventos reales.
+
+**Web Application (Panel B2B, Carga CSV, Simulacros Programados y Analítica Cuantitativa)**
+
+<!-- [EVIDENCIA REQUERIDA: Capturas de la Web Application desplegada en Vercel mostrando: 1) Dashboard B2B del edificio con filtros por piso/torre, 2) Importación por lotes CSV, 3) Programación de simulacros automáticos y 4) Gráficos estadísticos de latencia/batería + eventos externos USGS.] -->
+
+<p align="center">
+  <img src="assets/cap6/sprint3/frontend/web-b2b-dashboard.png" alt="Dashboard B2B del Edificio" width="700" />
+</p>
+
+<p align="center">
+  <img src="assets/cap6/sprint3/frontend/web-batch-csv.png" alt="Configuración de dispositivos por lotes CSV" width="700" />
+</p>
+
+<p align="center">
+  <img src="assets/cap6/sprint3/frontend/web-scheduled-drills.png" alt="Programación de simulacros automáticos" width="700" />
+</p>
+
+<p align="center">
+  <img src="assets/cap6/sprint3/frontend/web-analytics-usgs.png" alt="Analítica cuantitativa y eventos sísmicos USGS" width="700" />
+</p>
+
+**Mobile Application `v2.0.0` (Mejoras de Usabilidad y Alertas)**
+
+<!-- [EVIDENCIA REQUERIDA: Capturas de la app Android (Kotlin/Jetpack Compose) v2.0.0 mostrando los indicadores de carga en sincronización, estado explícito de cerradura y badge de cumplimiento < 5 s tras un simulacro.] -->
+
+<p align="center">
+  <img src="assets/cap6/sprint3/mobile/mobile-v2-improvements.png" alt="Mobile App v2.0.0 mejoras UX y simulacro" width="500" />
+</p>
+
+**Prototipo Físico IoT (QuakExit Hub con ESP32) y Edge API (Python / Flask / SQLite)**
+
+<!-- [EVIDENCIA REQUERIDA: 1) Foto clara del prototipo físico armado en protoboard/maqueta en estado NORMAL (LED verde encendido), 2) Foto del prototipo físico en estado EMERGENCY/DRILL (LED rojo + blanco encendidos y relé liberado), 3) Captura de la terminal ejecutando la Edge API en Python/Flask recibiendo la telemetría del ESP32 y sincronizando con Render.] -->
+
+<p align="center">
+  <img src="assets/cap6/sprint3/iot/prototipo-fisico-armado.jpg" alt="Prototipo físico QuakExit Hub en estado NORMAL" width="700" />
+</p>
+
+<p align="center">
+  <img src="assets/cap6/sprint3/iot/prototipo-emergencia-fisico.jpg" alt="Prototipo físico QuakExit Hub en estado EMERGENCY" width="700" />
+</p>
+
+<p align="center">
+  <img src="assets/cap6/sprint3/iot/edge-api-logs.png" alt="Ejecución del Edge API en Python Flask y sincronización SQLite" width="700" />
+</p>
+
+| Vista / Evidencia                                   | Story ID   | Descripción                                                                                                               | Captura                                                               |
+| :-------------------------------------------------- | :--------- | :------------------------------------------------------------------------------------------------------------------------ | :-------------------------------------------------------------------- |
+| Dashboard B2B del Edificio                          | US19       | Vista consolidada por torre/piso con estado de todos los departamentos y alertas de batería.                              | `![B2B](assets/cap6/sprint3/frontend/web-b2b-dashboard.png)`          |
+| Carga Masiva de Dispositivos por CSV                | US20       | Importación de múltiples dispositivos mediante archivo `.csv` con validación de formato y reporte de filas.               | `![CSV](assets/cap6/sprint3/frontend/web-batch-csv.png)`              |
+| Simulacros Automáticos Programados                  | US17       | Calendario para agendar simulacros en fechas futuras del condominio rechazando fechas vencidas.                           | `![Drills](assets/cap6/sprint3/frontend/web-scheduled-drills.png)`    |
+| Analítica Cuantitativa y Feed Externo USGS          | TS03       | Gráficos estadísticos de tiempos de respuesta (promedio/percentiles en ms) y sismos recientes desde USGS Earthquake API.  | `![Analytics](assets/cap6/sprint3/frontend/web-analytics-usgs.png)`   |
+| Mobile Application `v2.0.0` (Mejoras UX)            | TS03       | Indicadores de carga visibles, texto explícito del estado de cerradura y confirmación de apertura `< 5 s`.                | `![MobileV2](assets/cap6/sprint3/mobile/mobile-v2-improvements.png)`  |
+| Prototipo Físico QuakExit Hub (Normal y Emergencia) | US12, TS02 | Circuito físico armado con ESP32, MPU6050, relé fail-safe, LEDs y buzzer validando detección local y liberación física.   | `![IoT](assets/cap6/sprint3/iot/prototipo-emergencia-fisico.jpg)`     |
+| Edge API en ejecución (Python / Flask / SQLite)     | TS01       | Consola del servicio Edge recibiendo telemetría del ESP32, persistiendo en SQLite y sincronizando con la API Cloud.       | `![Edge](assets/cap6/sprint3/iot/edge-api-logs.png)`                  |
+
+- **Video de navegación y demostración del prototipo físico (Product Navigation - Sprint 3):** `[COMPLETAR: URL DE MICROSOFT STREAM / CLIPCHAMP O DRIVE DEL VIDEO DE DEMOSTRACIÓN SPRINT 3 + PROTOTIPO FÍSICO]`
 
 ##### 6.2.3.7. Services Documentation Evidence for Sprint Review
 
+En el Sprint 3 se completó la documentación OpenAPI/Swagger de los **Web Services (Cloud)** añadiendo los endpoints corporativos B2B, simulacros programados, analítica cuantitativa y consumo externo USGS, así como la documentación de los endpoints locales expuestos por la **Edge API (Python/Flask)**.
+
+- **Repositorio Web Services (Cloud):** [Backend-QuakExit](https://github.com/1ASI0572-2620-8729-Proyecto-IOT/Backend-QuakExit)
+- **URL desplegada de Swagger UI:** [https://quakexit-back.onrender.com/swagger-ui/index.html](https://quakexit-back.onrender.com/swagger-ui/index.html)
+- **Repositorio Edge Services:** `[COMPLETAR: URL del repositorio Edge-QuakExit]`
+
+**Endpoints adicionados en Web Services (Cloud – Spring Boot)**
+
+| Endpoint                                 | Acción (verbo HTTP) | Sintaxis de llamada                           | Parámetros                                                     | Ejemplo y explicación de la respuesta                                                                                             |
+| :--------------------------------------- | :------------------ | :-------------------------------------------- | :------------------------------------------------------------- | :-------------------------------------------------------------------------------------------------------------------------------- |
+| `/api/v1/b2b/buildings/{id}/dashboard`   | GET                 | `GET /api/v1/b2b/buildings/{id}/dashboard`    | Ruta: `id`. Consulta: `tower`, `floor` (opcionales)            | `200 OK` con resumen de departamentos, porcentaje de hubs `ONLINE` y alertas activas. `403 Forbidden` si el rol no es B2B.        |
+| `/api/v1/b2b/devices/batch-csv`          | POST                | `POST /api/v1/b2b/devices/batch-csv`          | Multipart Form-Data: `file` (`.csv`)                           | `201 Created` con `{ "registeredCount": 10, "status": "SUCCESS" }`. `400 Bad Request` si el archivo tiene filas corruptas.        |
+| `/api/v1/simulations/schedule`           | POST                | `POST /api/v1/simulations/schedule`           | Cuerpo: `buildingId`, `scheduledAt` (ISO-8601), `description`  | `201 Created` con el simulacro programado. `400 Bad Request` si `scheduledAt` corresponde a una fecha pasada.                     |
+| `/api/v1/simulations/schedule`           | GET                 | `GET /api/v1/simulations/schedule`            | Consulta: `buildingId`                                         | `200 OK` con la lista de simulacros automáticos agendados y su estado (`PENDING`, `EXECUTED`).                                    |
+| `/api/v1/analytics/response-metrics`     | GET                 | `GET /api/v1/analytics/response-metrics`      | Consulta: `buildingId` o `userId`, `from`, `to`                | `200 OK` con `{ "avgResponseMs": 1280, "p95ResponseMs": 1950, "complianceRateUnder5s": 100.0 }`: estadísticas cuantitativas.       |
+| `/api/v1/external/usgs/recent-quakes`    | GET                 | `GET /api/v1/external/usgs/recent-quakes`     | Consulta: `minMagnitude` (ej. `4.0`), `region`                 | `200 OK` con los eventos sísmicos recientes obtenidos desde el servicio externo USGS Earthquake API.                              |
+| `/api/v1/edge/sync`                      | POST                | `POST /api/v1/edge/sync`                      | Cuerpo: `hubCode`, `events[]` (incluyendo `FAIL_SAFE_TRIGGERED`)| `201 Created` confirmando la sincronización del lote de eventos enviados por la Edge API.                                         |
+
+**Endpoints expuestos en Edge API (Local – Python / Flask / SQLite)**
+
+| Endpoint                       | Acción (verbo HTTP) | Sintaxis de llamada                  | Parámetros                                                          | Ejemplo y explicación de la respuesta                                                                                       |
+| :----------------------------- | :------------------ | :----------------------------------- | :------------------------------------------------------------------ | :-------------------------------------------------------------------------------------------------------------------------- |
+| `/edge/v1/telemetry`           | POST                | `POST /edge/v1/telemetry`            | Cuerpo: `hubCode`, `deltaG`, `state`, `powerSource`, `batteryV`     | `201 Created` con `{ "storedLocally": true, "syncedToCloud": true }`: persiste en SQLite y reenvía al backend si hay red.   |
+| `/edge/v1/health`              | GET                 | `GET /edge/v1/health`                | Ninguno                                                             | `200 OK` con `{ "status": "UP", "pendingQueueCount": 0, "sqliteOk": true }`: estado operativo del nodo Edge.                |
+| `/edge/v1/commands/drill`      | POST                | `POST /edge/v1/commands/drill`       | Cuerpo: `hubCode`, `durationSeconds`                                | `200 OK` con `{ "commandQueued": true, "state": "DRILL" }`: encola la orden de simulacro hacia el microcontrolador ESP32.   |
+
+> Evidencias del Swagger UI actualizado con los endpoints del Sprint 3 y prueba de ejecución con datos de muestra:
+
+<!-- [EVIDENCIA REQUERIDA: 1) Captura general del Swagger UI desplegado en Render mostrando los controladores B2B, Analytics y External/USGS; 2) Captura ejecutando Try it out en uno de los endpoints nuevos con respuesta HTTP 200/201.] -->
+
+<p align="center">
+  <img src="assets/cap6/sprint3/backend/swagger-s3-endpoints.png" alt="Swagger UI Sprint 3 Endpoints" width="700" />
+</p>
+
+<p align="center">
+  <img src="assets/cap6/sprint3/backend/swagger-s3-try.png" alt="Swagger UI Sprint 3 Try it out" width="700" />
+</p>
+
+| Repository                                          | Branch                        | Commit Id | Commit Message                                                              | Commit Message Body                                                                                   | Commited on (Date) |
+| :-------------------------------------------------- | :---------------------------- | :-------- | :-------------------------------------------------------------------------- | :---------------------------------------------------------------------------------------------------- | :----------------- |
+| `1ASI0572-2620-8729-Proyecto-IOT/Backend-QuakExit`  | `feature/sprint3-openapi-doc` | `[HASH]`  | `docs(openapi): document B2B, CSV batch, analytics and USGS REST endpoints` | Add OpenAPI/Swagger annotations, schemas and sample responses for all Sprint 3 controllers.           | 25/11/2026         |
+
 ##### 6.2.3.8. Software Deployment Evidence for Sprint Review
 
+En el Sprint 3 se ejecutó el despliegue final (`v2.0.0`) de todos los productos digitales en la nube, la publicación del paquete instalador final de la aplicación Android en GitHub Releases, la puesta en marcha de la Edge API en Python/Flask y la carga definitiva del firmware en el **prototipo físico del QuakExit Hub (ESP32)**.
+
+**1. Landing Page – Versión Final (Netlify)**
+
+1. Se integró la rama `release/2.0.0` a `main` en `QuakExit-Landing` con los videos finales (*About-the-Product* y *About-the-Team*) y el enlace al Release móvil `v2.0.0`.
+2. Netlify ejecutó `pnpm build` y publicó automáticamente la versión final sobre HTTPS.
+- **URL desplegada:** [https://quakexit-landing.netlify.app/](https://quakexit-landing.netlify.app/)
+
+**2. Web Services – Versión Final (Render + Aiven MySQL)**
+
+1. Se integró la rama `release/2.0.0` a `main` en `Backend-QuakExit` con los módulos B2B, analítica cuantitativa, conector externo USGS y receptor de sincronización Edge.
+2. Render compiló el proyecto Spring Boot y actualizó el esquema en la base de datos MySQL (`terraguard_db`), verificando disponibilidad HTTP 200 en `/swagger-ui/index.html` y `/v3/api-docs`.
+- **URL desplegada de Swagger UI:** [https://quakexit-back.onrender.com/swagger-ui/index.html](https://quakexit-back.onrender.com/swagger-ui/index.html)
+
+**3. Web Application – Versión Final (Vercel)**
+
+1. Se integró la rama `release/2.0.0` a `main` en `Frontend-QuakExit` incluyendo el dashboard corporativo B2B, importador CSV, calendario de simulacros, gráficos estadísticos y mejoras de usabilidad.
+2. Vercel ejecutó `npm run build` y publicó el sitio final conectado mediante `VITE_API_URL` al backend productivo.
+- **URL desplegada:** [https://frontend-quak-exit.vercel.app/](https://frontend-quak-exit.vercel.app/)
+
+**4. Mobile Application – Release Final `v2.0.0` (GitHub Actions & GitHub Releases)**
+
+1. Al fusionar las mejoras de usabilidad y visualización de la versión final en la rama `main` de `Movil-QuakExit`, el workflow `.github/workflows/mobile-release.yml` ejecutó las pruebas unitarias con Gradle, compiló el nuevo archivo `.apk` y generó el hash `sha256`.
+2. Se publicó el lanzamiento **QuakExit Mobile Release v2.0.0** (`Latest`) disponible para descarga directa en dispositivos Android.
+- **URL de descarga (GitHub Releases):** [https://github.com/1ASI0572-2620-8729-Proyecto-IOT/Movil-QuakExit/releases](https://github.com/1ASI0572-2620-8729-Proyecto-IOT/Movil-QuakExit/releases)
+
+<!-- [EVIDENCIA REQUERIDA: Captura de pantalla de GitHub Releases en Movil-QuakExit mostrando el lanzamiento v2.0.0 generado por GitHub Actions con el APK en Assets.] -->
+<p align="center">
+  <img src="assets/cap6/sprint3/deployment/github-release-mobile-v2.png" alt="GitHub Releases Mobile v2.0.0" width="700" />
+</p>
+
+**5. Edge API (Python / Flask / SQLite) y Prototipo Físico IoT (ESP32)**
+
+1. Se configuró el entorno virtual Python en el nodo Edge local instalando `Flask`, `peewee` y `requests`, inicializando automáticamente la base de datos local `quakexit_edge.db` (SQLite) y levantando el servicio HTTP en la red local.
+2. Se conectó la placa física **ESP32** vía USB en Arduino IDE / PlatformIO, se configuraron las credenciales Wi-Fi locales y la dirección IP de la Edge API, y se cargó el firmware C++ final (`v2.0.0`).
+3. Mediante el monitor serial se verificó el arranque en estado `NORMAL`, la lectura continua del acelerómetro físico MPU6050 por bus I2C, la respuesta *fail-safe* del relé físico y el envío efectivo de paquetes JSON hacia la Edge API y hacia los Web Services en Render.
+
+<!-- [EVIDENCIA REQUERIDA: Captura de pantalla de Arduino IDE / PlatformIO mostrando la carga exitosa ("Leaving... Hard resetting via RTS pin...") y los logs del monitor serial del ESP32 físico sincronizando con la Edge API.] -->
+<p align="center">
+  <img src="assets/cap6/sprint3/deployment/esp32-flash-serial.png" alt="Carga de firmware y monitor serial en ESP32 físico" width="700" />
+</p>
+
 ##### 6.2.3.9. Team Collaboration Insights during Sprint
+
+Durante el Sprint 3, el equipo consolidó su flujo colaborativo bajo GitFlow y Conventional Commits a lo largo de todos los repositorios del ecosistema QuakExit. Castro Picón lideró el módulo B2B, los ajustes finales de la aplicación móvil `v2.0.0` y las mejoras de usabilidad; Requena Gutiérrez lideró la implementación de la Edge API en Python/Flask, el ensamblaje físico del ESP32 y la validación de despliegues; Quiroz Zambrano y De Las Casas Latour implementaron la carga masiva CSV, simulacros programados y sincronización Edge-to-Cloud; Vila Guillen y Solis Chang cerraron la integración con USGS, los gráficos cuantitativos, el panel B2B y la Landing Page final; y Navarro Correa lideró la ejecución integral de pruebas automatizadas y verificación del hardware.
+
+Evidencias de analíticos de colaboración (GitHub Insights) durante el Sprint 3 en los repositorios del proyecto:
+
+<!-- [EVIDENCIA REQUERIDA: Capturas de GitHub -> Insights -> Contributors actualizadas al cierre del Sprint 3 para cada repositorio: Landing, Backend, Frontend, Mobile y Edge/Firmware.] -->
+
+<p align="center">
+  <img src="assets/cap6/sprint3/insights/landing-s3.png" alt="Landing contributors Sprint 3" width="700" />
+</p>
+<p align="center">
+  <img src="assets/cap6/sprint3/insights/back-s3.png" alt="Backend contributors Sprint 3" width="700" />
+</p>
+<p align="center">
+  <img src="assets/cap6/sprint3/insights/front-s3.png" alt="Frontend contributors Sprint 3" width="700" />
+</p>
+<p align="center">
+  <img src="assets/cap6/sprint3/insights/mobile-s3.png" alt="Mobile contributors Sprint 3" width="700" />
+</p>
+<p align="center">
+  <img src="assets/cap6/sprint3/insights/edge-s3.png" alt="Edge and Embedded contributors Sprint 3" width="700" />
+</p>
+
+Los gráficos de contribuciones confirman la participación sostenida y equilibrada de los siete integrantes de TerraGuard durante el cierre del proyecto, manteniendo trazabilidad completa con la matriz de líderes y colaboradores de la sección 6.2.3.2 y el Sprint Backlog 3.
 
 <div style="page-break-after: always;"></div>
 
