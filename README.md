@@ -3401,7 +3401,6 @@ En paralelo, el componente físico del **QuakExit Hub** se construyó trasladand
 
 A continuación se registran los commits representativos de implementación correspondientes al Sprint 3:
 
-<!-- [EVIDENCIA REQUERIDA: Reemplazar los Commit Id (`[HASH]`) y fechas de ejemplo por los hashes reales de los commits realizados en cada repositorio durante el Sprint 3.] -->
 
 | Repository                                          | Branch                             | Commit Id | Commit Message                                                           | Commit Message Body                                                                                                           | Commited on (Date) |
 | :-------------------------------------------------- | :--------------------------------- | :-------- | :----------------------------------------------------------------------- | :---------------------------------------------------------------------------------------------------------------------------- | :----------------- |
@@ -3494,7 +3493,6 @@ Feature: Scheduled condominium evacuation drills
 
 **Evidencias de ejecución de suites de pruebas automatizadas del Sprint 3:**
 
-<!-- [EVIDENCIA REQUERIDA: Reemplazar las rutas por las capturas reales de consola/IDE pasando las pruebas del Sprint 3 en Backend (mvn clean test), Frontend (npm run test) y Móvil (gradle :app:testDebugUnitTest), junto con sus Commit Id reales.] -->
 
 | Repository                                          | Resultados de Ejecución de Pruebas                                                                          | Commit Id | Commit Message                                                                            | Commited on (Date) |
 | :-------------------------------------------------- | :---------------------------------------------------------------------------------------------------------- | :-------- | :---------------------------------------------------------------------------------------- | :----------------- |
@@ -3508,7 +3506,6 @@ En el Sprint 3 se verificó la ejecución final de la **Web Application** (módu
 
 **Web Application (Panel B2B, Carga CSV, Simulacros Programados y Analítica Cuantitativa)**
 
-<!-- [EVIDENCIA REQUERIDA: Capturas de la Web Application desplegada en Vercel mostrando: 1) Dashboard B2B del edificio con filtros por piso/torre, 2) Importación por lotes CSV, 3) Programación de simulacros automáticos y 4) Gráficos estadísticos de latencia/batería + eventos externos USGS.] -->
 
 <p align="center">
   <img src="assets/cap6/sprint3/evidence/front/web-b2b-dashboard.png" alt="Dashboard B2B del Edificio" width="700" />
@@ -3536,31 +3533,45 @@ En el Sprint 3 se verificó la ejecución final de la **Web Application** (módu
 
 **Prototipo Físico IoT en Maqueta de Vivienda (QuakExit Hub – ESP32)**
 
-<!-- [EVIDENCIA REQUERIDA: 1) Foto de la maqueta de la casa con el circuito físico conectado a la laptop en estado NORMAL (LED verde encendido), 2) Foto probando los potenciómetros en modo precaución (LED amarillo encendido), 3) Foto en estado EMERGENCY/DRILL tras agitar el MPU6050 o pulsar el botón (LED rojo y LED blanco encendidos y relé liberado).] -->
+A continuación se presenta el ensamblaje físico del prototipo del **QuakExit Hub**, trasladando el circuito validado en Wokwi a hardware real montado sobre una protoboard dentro de la maqueta de una vivienda. En las fotografías se evidencia la distribución física de la placa ESP32, el acelerómetro sísmico MPU6050, los dos potenciómetros de simulación energética, el botón pulsador de simulacro y rearme, el buzzer activo, los cuatro LEDs de estado con sus resistencias de 220 Ω y el módulo relé posicionado junto a la puerta de evacuación.
 
 <p align="center">
-  <img src="assets/cap6/sprint3/iot/prototipo-maqueta-normal.jpg" alt="Maqueta de vivienda con QuakExit Hub en estado NORMAL" width="700" />
+  <img src="assets/cap6/sprint3/evidence/iotfisicoproyect1.jpeg" alt="Vista frontal del prototipo físico QuakExit Hub ensamblado en maqueta de vivienda" width="700" />
 </p>
 
 <p align="center">
-  <img src="assets/cap6/sprint3/iot/prototipo-maqueta-precaucion.jpg" alt="Maqueta de vivienda con QuakExit Hub en modo respaldo/batería baja" width="700" />
+  <img src="assets/cap6/sprint3/evidence/iotfisicoproyect2.jpeg" alt="Vista superior del circuito físico en protoboard: ESP32, MPU6050, potenciómetros, LEDs, buzzer y relé" width="700" />
 </p>
 
 <p align="center">
-  <img src="assets/cap6/sprint3/iot/prototipo-maqueta-emergencia.jpg" alt="Maqueta de vivienda con QuakExit Hub en estado EMERGENCY/DRILL" width="700" />
+  <img src="assets/cap6/sprint3/evidence/iotfisicoproyect3.jpeg" alt="Vista general de la maqueta de vivienda con el prototipo físico QuakExit Hub" width="700" />
 </p>
 
-| Vista / Evidencia                                | Story ID   | Descripción                                                                                                                | Captura                                                                 |
-| :----------------------------------------------- | :--------- | :------------------------------------------------------------------------------------------------------------------------- | :---------------------------------------------------------------------- |
-| Dashboard B2B del Edificio                       | US19       | Vista consolidada por torre/piso con estado de todos los departamentos y alertas de batería.                               | `![B2B](assets/cap6/sprint3/frontend/web-b2b-dashboard.png)`            |
-| Carga Masiva de Dispositivos por CSV             | US20       | Importación de múltiples dispositivos mediante archivo `.csv` con validación de formato y reporte de filas.                | `![CSV](assets/cap6/sprint3/frontend/web-batch-csv.png)`                |
-| Simulacros Automáticos Programados               | US17       | Calendario para agendar simulacros en fechas futuras del condominio rechazando fechas vencidas.                            | `![Drills](assets/cap6/sprint3/frontend/web-scheduled-drills.png)`      |
-| Analítica Cuantitativa y Feed Externo USGS       | TS02       | Gráficos estadísticos de tiempos de respuesta (promedio/percentiles en ms) y sismos recientes desde USGS Earthquake API.   | `![Analytics](assets/cap6/sprint3/frontend/web-analytics-usgs.png)`     |
-| Mobile Application `v2.0.0` (Mejoras UX)         | TS02       | Indicadores de carga visibles, texto explícito del estado de cerradura y confirmación de apertura `< 5 s`.                 | `![MobileV2](assets/cap6/sprint3/mobile/mobile-v2-improvements.png)`    |
-| Maqueta de Vivienda – Estado Normal y Precaución | TS01       | Prototipo físico (circuito Wokwi) ensamblado en maqueta demostrando estado normal (verde) y fallas de energía (amarillo).  | `![IoTNormal](assets/cap6/sprint3/iot/prototipo-maqueta-normal.jpg)`    |
-| Maqueta de Vivienda – Emergencia y Fail-Safe     | US12, TS01 | Activación física del relé liberado, luces de emergencia (LED blanco), LED rojo y buzzer ante sacudida o fallo del sensor. | `![IoTEmerg](assets/cap6/sprint3/iot/prototipo-maqueta-emergencia.jpg)` |
+<p align="center">
+  <img src="assets/cap6/sprint3/evidence/iotfisicoproyect4.jpeg" alt="Vista horizontal de la integración entre el circuito en protoboard y el módulo relé junto a la puerta" width="700" />
+</p>
 
-- **Video de navegación y demostración del prototipo físico en maqueta (Product Navigation - Sprint 3):** `[COMPLETAR: URL DE MICROSOFT STREAM / CLIPCHAMP O DRIVE DEL VIDEO DE DEMOSTRACIÓN SPRINT 3 + MAQUETA FÍSICA]`
+| Evidencia del Prototipo Físico | Story ID | Componentes y detalle verificado | Archivo de evidencia |
+| :----------------------------- | :------- | :------------------------------- | :------------------- |
+| Vista frontal de la maqueta | TS01 | Integración general del prototipo físico del QuakExit Hub dentro de la maqueta de vivienda, con el módulo relé ubicado en el acceso de la puerta principal. | `iotfisicoproyect1.jpeg` |
+| Vista superior del circuito en protoboard | TS01, US12 | Distribución y cableado exacto sobre la protoboard: microcontrolador ESP32, acelerómetro MPU6050 (`GPIO21`/`GPIO22`), dos potenciómetros de red y batería (`GPIO34`/`GPIO35`), botón pulsador (`GPIO32`), buzzer (`GPIO14`) y cuatro LEDs de estado con resistencias de 220 Ω. | `iotfisicoproyect2.jpeg` |
+| Vista general del entorno de pruebas | TS01 | Perspectiva completa de la maqueta sobre el puesto de trabajo, dejando libre el puerto USB del ESP32 para su alimentación eléctrica y carga del firmware C++ desde la laptop. | `iotfisicoproyect3.jpeg` |
+| Vista panorámica de la ruta de evacuación | US12, US16 | Conexión directa desde la protoboard hacia el módulo relé *fail-safe* (`GPIO16`) dispuesto junto a la puerta de evacuación para simular la liberación física de la cerradura electromagnética. | `iotfisicoproyect4.jpeg` |
+
+**Videos de demostración del prototipo físico en maqueta (Product Navigation – Sprint 3)**
+
+Para evidenciar en tiempo real el funcionamiento autónomo (*Edge Computing*) del **QuakExit Hub**, se trasladó el circuito y el firmware C++ (v2) diseñados en Wokwi a una maqueta física de vivienda alimentada vía USB desde una laptop, operando de forma 100 % local sin depender de conexión Wi-Fi ni de servicios en la nube. Al encender, el microcontrolador **ESP32** verifica la comunicación por bus I2C (`GPIO21`/`GPIO22`) con el acelerómetro **MPU6050** (configurado en rango de $\pm 2\text{ g}$) y entra en estado `NORMAL`, manteniendo energizado el módulo relé (`GPIO16` en `HIGH`, chapa bloqueada) y encendido el LED verde (`GPIO25`) bajo una arquitectura *fail-safe* en la que cualquier corte de energía o fallo del sensor desenergiza automáticamente el relé (`LOW`) para liberar la puerta. Durante la operación, el firmware muestrea la aceleración triaxial cada 20 ms (~50 Hz) calculando la variación vectorial entre lecturas consecutivas; cuando detecta al menos 3 impactos superiores al umbral calibrado de $0.28\text{ g}$ dentro de una ventana deslizante de 10 muestras (200 ms), dispara de inmediato el estado `EMERGENCY`, desenergizando el relé, encendiendo la luz blanca de ruta de evacuación (`GPIO17`) junto al LED rojo (`GPIO27`) y activando una alarma sonora continua en el buzzer (`GPIO14`). Asimismo, el botón pulsador físico (`GPIO32`, con filtro antirrebote de 35 ms) permite iniciar con una pulsación corta un simulacro controlado (`DRILL`) de 10 segundos con pitidos intermitentes y retorno automático a `NORMAL`, o rearmar el sistema tras una emergencia manteniéndolo presionado durante 3 segundos siempre que hayan transcurrido al menos 5 segundos sin movimiento sísmico. En paralelo, el monitoreo energético lee cada 5 segundos las entradas analógicas de red (`GPIO35`) y batería (`GPIO34`) mediante dos potenciómetros de prueba con histéresis: al descender el voltaje de red por debajo de $3.5\text{ V}$ activa el modo respaldo (`BACKUP`) con el LED amarillo (`GPIO26`) fijo, y al bajar el nivel de batería de $3.5\text{ V}$ lo hace parpadear cada 500 ms sin liberar la cerradura. A continuación se presentan los tres videos demostrativos grabados sobre la maqueta física:
+
+- **1. Estado normal, detección sísmica y rearme físico (`US11`, `TS01`):** Muestra el prototipo operando en estado `NORMAL` con el LED verde encendido y el relé bloqueado; posteriormente se induce una sacudida en el acelerómetro MPU6050 que supera el umbral de $0.28\text{ g}$ activando el estado `EMERGENCY` (liberación inmediata del relé, LED rojo, luz blanca de evacuación y buzzer continuo), y finalmente se demuestra el rearme seguro manteniendo presionado el botón pulsador durante 3 segundos tras comprobar la ausencia de movimiento.  
+  **Enlace al video:** [Ver demostración de detección sísmica y rearme](https://drive.google.com/file/d/1w0D6H11h4cCPbWYNDpDTeCLiEsafVZxq/view?usp=sharing)
+
+- **2. Accionamiento del botón físico de emergencia / simulacro (`US16`, `TS01`):** Presenta el uso directo del botón pulsador integrado en la maqueta (`GPIO32`) para ejecutar manualmente el protocolo de evacuación, verificando la desenergización del relé junto a la puerta, el encendido de las luces de alerta y la señalización acústica intermitente de prueba sin intervención de red.  
+  **Enlace al video:** [Ver demostración del botón de emergencia](https://drive.google.com/file/d/1FdUYmakPo-5OXlWjUINQgCTey_QBczKt/view?usp=sharing)
+
+- **3. Simulación de corte de red eléctrica y batería baja (`US08`, `US09`, `TS01`):** Evidencia el comportamiento del monitoreo de energía al girar hacia abajo los potenciómetros de suministro principal (`GPIO35`) y batería de respaldo (`GPIO34`), apagando el LED verde y activando el **LED amarillo de precaución** (fijo ante pérdida de energía comercial en modo `BACKUP` y parpadeante cuando la batería cae por debajo del umbral seguro), manteniendo la protección sísmica activa en todo momento.  
+  **Enlace al video:** [Ver simulación de corte eléctrico y batería baja](https://drive.google.com/file/d/1JW0DsHWLACswNkI-9ZYIoP8JzgCUBlpx/view?usp=sharing)
+
+
 
 ##### 6.2.3.7. Services Documentation Evidence for Sprint Review
 
@@ -3580,8 +3591,6 @@ En el Sprint 3 se completó la documentación OpenAPI/Swagger de los **Web Servi
 | `/api/v1/external/usgs/recent-quakes`  | GET                 | `GET /api/v1/external/usgs/recent-quakes`  | Consulta: `minMagnitude` (ej. `4.0`), `region`                | `200 OK` con los eventos sísmicos recientes obtenidos desde el servicio externo USGS Earthquake API.                         |
 
 > Evidencias del Swagger UI actualizado con los endpoints del Sprint 3 y prueba de ejecución con datos de muestra:
-
-<!-- [EVIDENCIA REQUERIDA: 1) Captura general del Swagger UI desplegado en Render mostrando los controladores B2B, Analytics y External/USGS; 2) Captura ejecutando Try it out en uno de los endpoints nuevos con respuesta HTTP 200/201.] -->
 
 <p align="center">
   <img src="assets/cap6/sprint3/evidence/back/swagger-s3-endpoints-an.png" alt="Swagger UI Sprint 3 Endpoints" width="700" />
@@ -3658,7 +3667,6 @@ Durante el Sprint 3, el equipo consolidó su flujo colaborativo bajo GitFlow y C
 
 Evidencias de analíticos de colaboración (GitHub Insights) durante el Sprint 3 en los repositorios del proyecto:
 
-<!-- [EVIDENCIA REQUERIDA: Capturas de GitHub -> Insights -> Contributors actualizadas al cierre del Sprint 3 para los 4 repositorios: Landing, Backend, Frontend y Mobile.] -->
 
 <p align="center">
   <img src="assets/cap6/sprint3/insights/landing-s3.png" alt="Landing contributors Sprint 3" width="700" />
