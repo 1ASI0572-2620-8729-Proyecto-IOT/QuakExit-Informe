@@ -3511,19 +3511,19 @@ En el Sprint 3 se verificó la ejecución final de la **Web Application** (módu
 <!-- [EVIDENCIA REQUERIDA: Capturas de la Web Application desplegada en Vercel mostrando: 1) Dashboard B2B del edificio con filtros por piso/torre, 2) Importación por lotes CSV, 3) Programación de simulacros automáticos y 4) Gráficos estadísticos de latencia/batería + eventos externos USGS.] -->
 
 <p align="center">
-  <img src="assets/cap6/sprint3/frontend/web-b2b-dashboard.png" alt="Dashboard B2B del Edificio" width="700" />
+  <img src="assets/cap6/sprint3/evidence/front/web-b2b-dashboard.png" alt="Dashboard B2B del Edificio" width="700" />
 </p>
 
 <p align="center">
-  <img src="assets/cap6/sprint3/frontend/web-batch-csv.png" alt="Configuración de dispositivos por lotes CSV" width="700" />
+  <img src="assets/cap6/sprint3/evidence/front/csv.png" alt="Configuración de dispositivos por lotes CSV" width="700" />
 </p>
 
 <p align="center">
-  <img src="assets/cap6/sprint3/frontend/web-scheduled-drills.png" alt="Programación de simulacros automáticos" width="700" />
+  <img src="assets/cap6/sprint3/evidence/front/web-scheduled-drills.png" alt="Programación de simulacros automáticos" width="700" />
 </p>
 
 <p align="center">
-  <img src="assets/cap6/sprint3/frontend/web-analytics-usgs.png" alt="Analítica cuantitativa y eventos sísmicos USGS" width="700" />
+  <img src="assets/cap6/sprint3/evidence/front/web-analytics-usgs.png" alt="Analítica cuantitativa y eventos sísmicos USGS" width="700" />
 </p>
 
 **Mobile Application `v2.0.0` (Mejoras de Usabilidad y Alertas)**
@@ -3584,11 +3584,20 @@ En el Sprint 3 se completó la documentación OpenAPI/Swagger de los **Web Servi
 <!-- [EVIDENCIA REQUERIDA: 1) Captura general del Swagger UI desplegado en Render mostrando los controladores B2B, Analytics y External/USGS; 2) Captura ejecutando Try it out en uno de los endpoints nuevos con respuesta HTTP 200/201.] -->
 
 <p align="center">
-  <img src="assets/cap6/sprint3/backend/swagger-s3-endpoints.png" alt="Swagger UI Sprint 3 Endpoints" width="700" />
+  <img src="assets/cap6/sprint3/evidence/back/swagger-s3-endpoints-an.png" alt="Swagger UI Sprint 3 Endpoints" width="700" />
+</p>
+<p align="center">
+  <img src="assets/cap6/sprint3/evidence/back/swagger-s3-endpoints-b2b.png" alt="Swagger UI Sprint 3 Endpoints" width="700" />
+</p>
+<p align="center">
+  <img src="assets/cap6/sprint3/evidence/back/swagger-s3-endpoints-sim.png" alt="Swagger UI Sprint 3 Endpoints" width="700" />
+</p>
+<p align="center">
+  <img src="assets/cap6/sprint3/evidence/back/swagger-s3-endpoints-usgs.png" alt="Swagger UI Sprint 3 Endpoints" width="700" />
 </p>
 
 <p align="center">
-  <img src="assets/cap6/sprint3/backend/swagger-s3-try.png" alt="Swagger UI Sprint 3 Try it out" width="700" />
+  <img src="assets/cap6/sprint3/evidence/back/swagger-s3-try.png" alt="Swagger UI Sprint 3 Try it out" width="700" />
 </p>
 
 | Repository                                         | Branch                        | Commit Id | Commit Message                                                              | Commit Message Body                                                                         | Commited on (Date) |
