@@ -3459,7 +3459,7 @@ Feature: Scheduled condominium evacuation drills
 | :-------------------------------------------------- | :---------------------------------------------------------------------------------------------------------- | :-------- | :---------------------------------------------------------------------------------------- | :----------------- |
 | `1ASI0572-2620-8729-Proyecto-IOT/Backend-QuakExit`  | <img src="assets/cap6/sprint3/tests/back-tests.png" alt="Backend Testing Results Sprint 3" width="700" />   | `[HASH]`  | `test(backend): add unit and Cucumber BDD tests for B2B, CSV batch and scheduled drills`  | 28/11/2026         |
 | `1ASI0572-2620-8729-Proyecto-IOT/Frontend-QuakExit` | <img src="assets/cap6/sprint3/tests/front-tests.png" alt="Frontend Testing Results Sprint 3" width="700" /> | `[HASH]`  | `test(frontend): add tests for B2B building dashboard, CSV validation and UX refinements` | 28/11/2026         |
-| `1ASI0572-2620-8729-Proyecto-IOT/Movil-QuakExit`    | <img src="assets/cap6/sprint3/tests/mobile-tests.png" alt="Mobile Testing Results Sprint 3" width="700" />  | `[HASH]`  | `test(mobile): update Kotlin unit tests for v2.0.0 validation states and drill metrics`   | 28/11/2026         |
+| `1ASI0572-2620-8729-Proyecto-IOT/Movil-QuakExit`    | <img src="assets/cap6/sprint3/tests/testMovilSprint3.png" alt="Mobile Testing Results Sprint 3" width="700" />  | `[HASH]`  | `test(mobile): update Kotlin unit tests for v2.0.0 validation states and drill metrics`   | 28/11/2026         |
 
 ##### 6.2.3.6. Execution Evidence for Sprint Review
 
@@ -3486,10 +3486,16 @@ En el Sprint 3 se verificó la ejecución final de la **Web Application** (módu
 
 **Mobile Application `v2.0.0` (Mejoras de Usabilidad y Alertas)**
 
-<!-- [EVIDENCIA REQUERIDA: Capturas de la app Android (Kotlin/Jetpack Compose) v2.0.0 mostrando los indicadores de carga en sincronización, estado explícito de cerradura y badge de cumplimiento < 5 s tras un simulacro.] -->
+<p align="center">
+  <img src="assets/cap6/sprint3/evidence/MovilEvidence1.jpeg" alt="Mobile App v2.0.0 mejoras UX y simulacro" width="500" />
+</p>
 
 <p align="center">
-  <img src="assets/cap6/sprint3/mobile/mobile-v2-improvements.png" alt="Mobile App v2.0.0 mejoras UX y simulacro" width="500" />
+  <img src="assets/cap6/sprint3/evidence/MovilEvidence2.jpeg" alt="Mobile App v2.0.0 mejoras UX y simulacro" width="500" />
+</p>
+
+<p align="center">
+  <img src="assets/cap6/sprint3/evidence/MovilEvidence3.jpeg" alt="Mobile App v2.0.0 mejoras UX y simulacro" width="500" />
 </p>
 
 **Prototipo Físico IoT en Maqueta de Vivienda (QuakExit Hub – ESP32)**
@@ -3606,21 +3612,10 @@ En el Sprint 3 se ejecutó el despliegue final (`v2.0.0`) de todos los productos
 
 - **URL de descarga (GitHub Releases):** [https://github.com/1ASI0572-2620-8729-Proyecto-IOT/Movil-QuakExit/releases](https://github.com/1ASI0572-2620-8729-Proyecto-IOT/Movil-QuakExit/releases)
 
-<!-- [EVIDENCIA REQUERIDA: Captura de pantalla de GitHub Releases en Movil-QuakExit mostrando el lanzamiento v2.0.0 generado por GitHub Actions con el APK en Assets.] -->
 <p align="center">
-  <img src="assets/cap6/sprint3/deployment/github-release-mobile-v2.png" alt="GitHub Releases Mobile v2.0.0" width="700" />
+  <img src="assets/cap6/sprint3/evidence/github-release-mobile-v2.png" alt="GitHub Releases Mobile v2.0.0" width="700" />
 </p>
 
-**5. Prototipo Físico IoT en Maqueta de Vivienda (ESP32 – Firmware Local)**
-
-1. Se ensambló físicamente en la maqueta de vivienda el circuito definido en la sección 5.6 (ESP32, acelerómetro MPU6050 en `GPIO21`/`GPIO22`, módulo relé en `GPIO16`, LEDs verde, amarillo, rojo y blanco con resistencias de 220 Ω, buzzer activo en `GPIO14`, botón pulsador en `GPIO32` y dos potenciómetros en `GPIO34` y `GPIO35`).
-2. Se conectó la placa **ESP32** vía cable USB de datos a una laptop para su alimentación eléctrica y programación desde Arduino IDE.
-3. Se cargó el firmware C++ (v2) al microcontrolador y se verificó mediante el monitor serial a `115200` baudios el arranque seguro (`QuakExit Hub ready: door locked, monitoring.`), la telemetría local cada 5 segundos y la actuación inmediata de las salidas físicas sin depender de conexión a internet.
-
-<!-- [EVIDENCIA REQUERIDA: Captura de pantalla de Arduino IDE mostrando la carga exitosa del firmware al ESP32 físico y los logs del monitor serial (`state=NORMAL`, `[DRILL] started`, `[EMERGENCY] seismic activity detected`).] -->
-<p align="center">
-  <img src="assets/cap6/sprint3/deployment/esp32-flash-serial.png" alt="Carga de firmware y monitor serial en ESP32 físico" width="700" />
-</p>
 
 ##### 6.2.3.9. Team Collaboration Insights during Sprint
 
