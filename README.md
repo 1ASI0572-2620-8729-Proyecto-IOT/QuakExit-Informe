@@ -3322,13 +3322,13 @@ Los aspectos considerados en el Sprint 3 para cerrar el ciclo de vida del produc
 
 El objetivo del Sprint 3 es entregar la versión final desplegada de todos los productos digitales de **QuakExit** (Landing Page, Web Services, Web Application y Mobile Application `v2.0.0`), completando el módulo corporativo B2B, la visualización de métricas cuantitativas con integración de una API sísmica externa, las correcciones de experiencia de usuario validadas en el Sprint 2 y el ensamblaje físico del circuito de Wokwi (ESP32) dentro de una maqueta de vivienda.
 
-- **Tablero del Sprint (Trello):** [https://trello.com/invite/b/6ac7bc383877b72e7c9c6f7f/ATTI13b131a0bab0ee2f504af69ea681923303610CC8/quakexit](https://trello.com/invite/b/6ac7bc383877b72e7c9c6f7f/ATTI13b131a0bab0ee2f504af69ea681923303610CC8/quakexit)
+- **Tablero del Sprint (Trello):** [https://trello.com/invite/b/6b0e4741a186d0c642aeae5a/ATTI30e06daa9efb119148845694dd9b87ca9BCA653B/quakexit](https://trello.com/invite/b/6b0e4741a186d0c642aeae5a/ATTI30e06daa9efb119148845694dd9b87ca9BCA653B/quakexit)
 
 Evidencias del tablero Trello en el Sprint 3:
 
 <!-- [EVIDENCIA REQUERIDA: Captura de pantalla del tablero de Trello mostrando las tarjetas del Sprint 3 (US12, US17, US19, US20, TS01, TS02) en la columna Done. Guardar en assets/cap6/sprint3/trello-sprint3.png] -->
 <p align="center">
-  <img src="assets/cap6/sprint3/trello-sprint3.png" alt="Trello Sprint 3" width="800" />
+  <img src="assets/cap6/sprint3/trello-sprint3.jpeg" alt="Trello Sprint 3" width="800" />
 </p>
 
 | Story Id | Story Title                                                                | Task Id | Task Title                                                         | Task Description                                                                                                                                     | Estimation (Hours) | Assigned To                    | Status |
