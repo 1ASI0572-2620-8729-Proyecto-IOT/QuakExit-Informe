@@ -106,11 +106,13 @@ El objetivo de esta sección es resumir las modificaciones relevantes que se rea
 | 1.11    | 2026-09-30 | Manuel Castro & Diego Requena                                        | Inicio del Capítulo VI: Software Configuration Management (entorno de desarrollo, GitFlow, Conventional Commits, guías de estilo y despliegue).            |
 | 1.12    | 2026-10-04 | Manuel Castro, Santiago Solis & Diego Requena                        | Sprint 1: Sprint Planning, matriz de líderes, Sprint Backlog (Trello), evidencia de desarrollo, ejecución y despliegue de Landing Page, backend y web app. |
 | 1.13    | 2026-10-08 | Manuel Castro & César Navarro                                        | Sprint 1: evidencias de pruebas (unit tests y BDD con Cucumber), documentación Swagger/OpenAPI y Team Collaboration Insights.                              |
-| 1.14    | 2026-11-12 | Manuel Castro & Diego Requena                                        | Sprint 2 : Actualización del Student Outcome, Sprint Planning 2, matriz de líderes, Sprint Backlog 2 en Trello y desarrollo de la Mobile Application.      |
-| 1.15    | 2026-11-14 | Miguel Vila, Santiago Solis & Diego Requena                          | Sprint 2 : Evidencias de ejecución, pruebas (unitarias, BDD y Lighthouse), Swagger/OpenAPI, despliegue (incluyendo APK) e Insights de GitHub.              |
-| 1.16    | 2026-11-14 | Miguel Vila, Sebastián De Las Casas, César Navarro & Fabrizio Quiroz | Sprint 2 : Diseño, registro y análisis de Validation Interviews, evaluaciones heurísticas, actualización de conclusiones y enlaces finales.                |
-| 1.17    | 2026-10-08 | Equipo TerraGuard                                                    | Redacción de Conclusiones, Bibliografía y Anexos con las URLs de los productos desplegados y repositorios.                                                 |
-
+| 1.14    | 2026-11-12 | Manuel Castro & Diego Requena                                        | Sprint 2: Actualización del Student Outcome, Sprint Planning 2, matriz de líderes, Sprint Backlog 2 en Trello y desarrollo de la Mobile Application.       |
+| 1.15    | 2026-11-14 | Miguel Vila, Santiago Solis & Diego Requena                          | Sprint 2: Evidencias de ejecución, pruebas (unitarias, BDD y Lighthouse), Swagger/OpenAPI, despliegue (incluyendo APK) e Insights de GitHub.               |
+| 1.16    | 2026-11-14 | Miguel Vila, Sebastián De Las Casas, César Navarro & Fabrizio Quiroz | Sprint 2: Diseño, registro y análisis de Validation Interviews, evaluaciones heurísticas, actualización de conclusiones y enlaces finales.                 |
+| 1.17    | 2026-11-16 | Manuel Castro & Diego Requena                                        | Sprint 3: Actualización final del Student Outcome (TB2), Sprint Planning 3, matriz de líderes y Sprint Backlog 3 en Trello.                                 |
+| 1.18    | 2026-11-26 | Manuel Castro, Fabrizio Quiroz, Sebastián De Las Casas & Miguel Vila | Sprint 3: Implementación del módulo corporativo B2B, carga masiva CSV, simulacros programados, API externa USGS, analítica cuantitativa y mejoras UX.    |
+| 1.19    | 2026-11-28 | Diego Requena, César Navarro & Santiago Solis                        | Sprint 3: Ensamblaje y pruebas físicas del prototipo QuakExit Hub (ESP32) en maqueta de vivienda, suite final de pruebas, Release v2.0.0 e Insights.        |
+| 1.20    | 2026-11-30 | Equipo TerraGuard                                                    | Consolidación final del informe TB2: actualización de Conclusiones, Recomendaciones, videos finales de navegación/maqueta, Bibliografía y Anexos.          |
 <div style="page-break-after: always;"></div>
 
 # Contenido
